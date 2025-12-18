@@ -1,8 +1,8 @@
 import dotenv from "dotenv"
 import http from "http"
-import app from "./src/app.js"
-import connectDB from "./src/config/database.js"
-import { initSocket } from "./src/sockets/index.js"
+import app from "./app.js"
+import connectDB from "./config/database.js"
+import { initSocket } from "./sockets/index.js"
 
 dotenv.config()
 
@@ -13,6 +13,7 @@ const server = http.createServer(app)
 
 // Connect MongoDB
 await connectDB()
+console.log("MongoDB connection attempt finished");
 
 // Initialize Socket.IO
 initSocket(server)
